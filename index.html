@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🚭 رحلة ملهم للإقلاع</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0a0e17;
+  --bg2:      #111827;
+  --bg3:      #1a2335;
+  --card:     #151e2e;
+  --border:   #1f2d42;
+  --teal:     #0fd6b0;
+  --teal-d:   #0aab8c;
+  --teal-l:   rgba(15,214,176,0.12);
+  --amber:    #f5a623;
+  --amber-l:  rgba(245,166,35,0.12);
+  --rose:     #f43f5e;
+  --rose-l:   rgba(244,63,94,0.12);
+  --blue:     #38bdf8;
+  --blue-l:   rgba(56,189,248,0.12);
+  --purple:   #a78bfa;
+  --purple-l: rgba(167,139,250,0.12);
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --r:        16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── HEADER ── */
+.hdr {
+position: relative;
+padding: 36px 20px 28px;
+text-align: center;
+overflow: hidden;
+background: linear-gradient(160deg, #0f1923 0%, #0a1628 60%, #0d1f1a 100%);
+}
+.hdr-glow {
+position: absolute;
+top: -60px; left: 50%; transform: translateX(-50%);
+width: 300px; height: 300px;
+background: radial-gradient(circle, rgba(15,214,176,.18) 0%, transparent 65%);
+pointer-events: none;
+}
+.hdr-glow2 {
+position: absolute;
+bottom: -80px; right: -40px;
+width: 200px; height: 200px;
+background: radial-gradient(circle, rgba(244,63,94,.1) 0%, transparent 65%);
+pointer-events: none;
+}
+.hdr-icon { font-size: 3rem; display: block; margin-bottom: 8px; position: relative; z-index: 1; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.hdr h1 { font-size: 1.6rem; font-weight: 900; color: #fff; position: relative; z-index: 1; letter-spacing: -.5px; }
+.hdr h1 span { color: var(–teal); }
+.hdr .sub { font-size: .82rem; color: var(–muted); margin-top: 6px; position: relative; z-index: 1; }
+.hdr-desc {
+margin: 16px auto 0;
+max-width: 340px;
+background: rgba(15,214,176,.07);
+border: 1px solid rgba(15,214,176,.2);
+border-radius: 14px;
+padding: 14px 16px;
+font-size: .82rem;
+color: rgba(226,232,240,.8);
+line-height: 1.7;
+position: relative; z-index: 1;
+text-align: right;
+}
+.hdr-desc strong { color: var(–teal); font-weight: 700; }
+.sig {
+margin: 14px auto 0;
+max-width: 340px;
+background: var(–rose-l);
+border: 1px solid rgba(244,63,94,.3);
+border-radius: 12px;
+padding: 10px 16px;
+font-size: .9rem;
+font-weight: 700;
+color: var(–rose);
+font-style: italic;
+position: relative; z-index: 1;
+}
+
+/* ── TABS ── */
+.tabs-wrap {
+background: var(–bg2);
+border-bottom: 1px solid var(–border);
+overflow-x: auto; scrollbar-width: none;
+position: sticky; top: 0; z-index: 100;
+box-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs { display: flex; white-space: nowrap; padding: 0 8px; gap: 4px; }
+.tab {
+padding: 12px 14px;
+font-size: .78rem; font-weight: 700;
+font-family: ‘Tajawal’, sans-serif;
+color: var(–muted);
+border: none; background: transparent;
+cursor: pointer;
+border-bottom: 3px solid transparent;
+transition: all .2s;
+}
+.tab.active { color: var(–teal); border-bottom-color: var(–teal); }
+
+/* ── PAGES ── */
+.page { display: none; padding: 16px; animation: up .3s ease; }
+.page.active { display: block; }
+@keyframes up { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── CARD ── */
+.card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: var(–r);
+padding: 18px;
+margin-bottom: 14px;
+}
+.card-title {
+font-size: .95rem; font-weight: 800;
+margin-bottom: 14px;
+display: flex; align-items: center; gap: 8px;
+color: #fff;
+}
+
+/* ── STATS ── */
+.sg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.sc {
+border-radius: 14px;
+padding: 16px 10px;
+text-align: center;
+border: 1px solid;
+position: relative; overflow: hidden;
+}
+.sc::before {
+content: ‘’;
+position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+width: 80px; height: 80px;
+border-radius: 50%;
+opacity: .3;
+filter: blur(20px);
+}
+.sc .si { font-size: 1.6rem; margin-bottom: 4px; }
+.sc .sv { font-size: 1.4rem; font-weight: 900; }
+.sc .sl { font-size: .68rem; color: var(–muted); font-weight: 600; margin-top: 3px; }
+.sc-t { background: var(–teal-l); border-color: rgba(15,214,176,.25); }
+.sc-t::before { background: var(–teal); }
+.sc-t .sv { color: var(–teal); }
+.sc-a { background: var(–amber-l); border-color: rgba(245,166,35,.25); }
+.sc-a::before { background: var(–amber); }
+.sc-a .sv { color: var(–amber); }
+.sc-r { background: var(–rose-l); border-color: rgba(244,63,94,.25); }
+.sc-r::before { background: var(–rose); }
+.sc-r .sv { color: var(–rose); }
+.sc-b { background: var(–blue-l); border-color: rgba(56,189,248,.25); }
+.sc-b::before { background: var(–blue); }
+.sc-b .sv { color: var(–blue); }
+
+/* ── PHASES ── */
+.ph {
+display: flex; gap: 12px; align-items: flex-start;
+padding: 14px; border-radius: 13px; margin-bottom: 10px;
+border: 1px solid;
+position: relative; overflow: hidden;
+}
+.ph-num {
+width: 36px; height: 36px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-weight: 900; font-size: .95rem; flex-shrink: 0;
+}
+.ph-body { flex: 1; }
+.ph-title { font-weight: 800; font-size: .88rem; color: #fff; }
+.ph-sub { font-size: .73rem; color: var(–muted); margin-top: 3px; line-height: 1.5; }
+.ph-tag { font-size: .67rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; display: inline-block; margin-top: 6px; }
+.p1 { background: rgba(15,214,176,.06); border-color: rgba(15,214,176,.2); }
+.p1 .ph-num { background: var(–teal); color: #0a0e17; }
+.p1 .ph-tag { background: var(–teal); color: #0a0e17; }
+.p2 { background: rgba(56,189,248,.06); border-color: rgba(56,189,248,.2); }
+.p2 .ph-num { background: var(–blue); color: #0a0e17; }
+.p2 .ph-tag { background: var(–blue); color: #0a0e17; }
+.p3 { background: rgba(245,166,35,.06); border-color: rgba(245,166,35,.2); }
+.p3 .ph-num { background: var(–amber); color: #0a0e17; }
+.p3 .ph-tag { background: var(–amber); color: #0a0e17; }
+.p4 { background: rgba(167,139,250,.06); border-color: rgba(167,139,250,.2); }
+.p4 .ph-num { background: var(–purple); color: #0a0e17; }
+.p4 .ph-tag { background: var(–purple); color: #0a0e17; }
+.p5 { background: rgba(244,63,94,.06); border-color: rgba(244,63,94,.2); }
+.p5 .ph-num { background: var(–rose); color: #fff; }
+.p5 .ph-tag { background: var(–rose); color: #fff; }
+
+/* ── DAILY ── */
+.week-hdr {
+display: flex; justify-content: space-between; align-items: center;
+background: var(–bg3); border-radius: 10px;
+padding: 9px 14px; margin: 14px 0 8px;
+border: 1px solid var(–border);
+}
+.week-hdr span { font-size: .82rem; font-weight: 800; color: var(–teal); }
+.week-hdr small { font-size: .7rem; color: var(–muted); }
+
+.day-row {
+display: flex; align-items: center; gap: 8px;
+padding: 10px 12px; border-radius: 11px;
+margin-bottom: 7px;
+background: var(–bg3); border: 1px solid var(–border);
+transition: all .2s;
+}
+.day-row.success { background: rgba(15,214,176,.08); border-color: rgba(15,214,176,.3); }
+.day-row.fail    { background: rgba(244,63,94,.08);  border-color: rgba(244,63,94,.3); }
+.day-num { font-size: .72rem; font-weight: 700; color: var(–muted); min-width: 48px; }
+.day-in {
+width: 56px; border: 1.5px solid var(–border);
+border-radius: 8px; padding: 6px 4px;
+font-size: .95rem; font-family: ‘Tajawal’,sans-serif; font-weight: 700;
+text-align: center; background: var(–bg2); color: var(–text);
+outline: none; -webkit-appearance: none; transition: border-color .2s;
+}
+.day-in:focus { border-color: var(–teal); }
+.day-tgt { font-size: .72rem; font-weight: 700; color: var(–teal); min-width: 38px; text-align: center; }
+.day-st  { font-size: 1rem; min-width: 24px; text-align: center; }
+.day-pts { font-size: .72rem; font-weight: 800; color: var(–amber); min-width: 28px; text-align: center; }
+
+.total-strip {
+background: linear-gradient(135deg, var(–teal-d), #0d7a62);
+border-radius: 13px; padding: 15px 18px;
+display: flex; justify-content: space-between; align-items: center;
+margin-top: 10px;
+}
+.total-strip span { color: rgba(255,255,255,.75); font-size: .82rem; font-weight: 600; }
+.total-strip strong { color: #fff; font-size: 1.5rem; font-weight: 900; }
+
+/* ── REWARDS ── */
+.rw {
+display: flex; gap: 12px; align-items: center;
+padding: 14px; border-radius: 13px; margin-bottom: 9px;
+background: var(–bg3); border: 1px solid var(–border);
+transition: all .2s;
+}
+.rw.done-rw { background: rgba(15,214,176,.07); border-color: rgba(15,214,176,.3); }
+.rw-icon { font-size: 1.8rem; flex-shrink: 0; }
+.rw-body { flex: 1; }
+.rw-title { font-weight: 800; font-size: .86rem; color: #fff; }
+.rw-cond  { font-size: .72rem; color: var(–muted); margin-top: 2px; }
+.rw-prize { font-size: .76rem; color: var(–amber); font-weight: 700; margin-top: 4px; }
+.rw-chk {
+width: 30px; height: 30px; border-radius: 50%;
+border: 2px solid var(–border); background: transparent;
+display: flex; align-items: center; justify-content: center;
+font-size: .9rem; cursor: pointer; transition: all .2s; flex-shrink: 0;
+}
+.rw-chk.done { background: var(–teal); border-color: var(–teal); color: #0a0e17; }
+.rw-special {
+background: linear-gradient(135deg, rgba(244,63,94,.12), rgba(167,139,250,.08));
+border-color: rgba(244,63,94,.35) !important;
+}
+.rw-special .rw-prize { color: var(–rose); }
+
+/* ── HEALTH TIMELINE ── */
+.tl { position: relative; padding-right: 26px; }
+.tl::before {
+content: ‘’;
+position: absolute; right: 10px; top: 6px; bottom: 6px; width: 2px;
+background: linear-gradient(to bottom, var(–teal), var(–blue), var(–amber), var(–purple));
+border-radius: 2px;
+}
+.tl-item {
+position: relative;
+padding: 11px 14px; border-radius: 11px; margin-bottom: 9px;
+background: var(–bg3); border: 1px solid var(–border);
+}
+.tl-item::before {
+content: ‘’;
+position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+width: 10px; height: 10px; border-radius: 50%;
+background: var(–teal); border: 2px solid var(–bg);
+box-shadow: 0 0 8px var(–teal);
+}
+.tl-time { font-weight: 800; font-size: .82rem; color: var(–teal); }
+.tl-desc { font-size: .78rem; color: var(–muted); margin-top: 3px; line-height: 1.5; }
+
+/* ── TIPS ── */
+.tip {
+display: flex; gap: 10px; align-items: flex-start;
+padding: 12px 13px; border-radius: 11px; margin-bottom: 8px;
+border-right: 3px solid;
+}
+.tip-icon { font-size: 1.2rem; flex-shrink: 0; }
+.tip-text { font-size: .8rem; line-height: 1.6; }
+.tip-t { background: rgba(15,214,176,.07);  border-color: var(–teal);   }
+.tip-t .tip-text { color: rgba(226,232,240,.85); }
+.tip-a { background: rgba(245,166,35,.07);  border-color: var(–amber);  }
+.tip-a .tip-text { color: rgba(226,232,240,.85); }
+.tip-r { background: rgba(244,63,94,.07);   border-color: var(–rose);   }
+.tip-r .tip-text { color: rgba(226,232,240,.85); }
+.tip-b { background: rgba(56,189,248,.07);  border-color: var(–blue);   }
+.tip-b .tip-text { color: rgba(226,232,240,.85); }
+
+/* ── MONEY CALC ── */
+.calc-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(–border); }
+.calc-row:last-of-type { border: none; }
+.calc-lbl { font-size: .8rem; font-weight: 600; color: var(–muted); }
+.calc-in {
+width: 80px; border: 1.5px solid var(–border); border-radius: 8px;
+padding: 6px 8px; font-size: .92rem; font-family: ‘Tajawal’,sans-serif;
+font-weight: 700; text-align: center; background: var(–bg2); color: var(–text);
+outline: none; -webkit-appearance: none;
+}
+.calc-in:focus { border-color: var(–teal); }
+.calc-result {
+background: linear-gradient(135deg, var(–teal-d), #0d7a62);
+border-radius: 14px; padding: 18px; text-align: center; margin-top: 14px;
+}
+.calc-result .amt { font-size: 2.1rem; font-weight: 900; color: #fff; }
+.calc-result .lbl { font-size: .78rem; color: rgba(255,255,255,.75); margin-top: 4px; }
+
+/* ── PROGRESS BAR ── */
+.prog-wrap { margin: 12px 0; }
+.prog-lbl { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 700; color: var(–muted); margin-bottom: 5px; }
+.prog-track { height: 8px; background: var(–bg3); border-radius: 8px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(–teal), var(–blue)); transition: width .6s ease; }
+
+/* ── SIGNATURE ── */
+.sig-bottom {
+background: var(–rose-l);
+border: 1px solid rgba(244,63,94,.3);
+border-radius: 13px;
+padding: 16px;
+text-align: center;
+margin-top: 6px;
+margin-bottom: 24px;
+}
+.sig-bottom p { font-size: 1rem; font-weight: 800; color: var(–rose); font-style: italic; }
+
+/* ── SECTION HDR ── */
+.sec-hdr {
+font-size: .8rem; font-weight: 800;
+padding: 7px 12px; border-radius: 9px; margin: 14px 0 8px;
+display: flex; align-items: center; gap: 6px;
+}
+.sec-t { background: var(–teal-l); color: var(–teal); }
+.sec-a { background: var(–amber-l); color: var(–amber); }
+.sec-r { background: var(–rose-l); color: var(–rose); }
+.sec-b { background: var(–blue-l); color: var(–blue); }
+.sec-p { background: var(–purple-l); color: var(–purple); }
+</style>
+
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+
+<div class="hdr">
+  <div class="hdr-glow"></div>
+  <div class="hdr-glow2"></div>
+  <span class="hdr-icon">🚭</span>
+  <h1>رحلة <span>ملهم العتيبي</span><br>للإقلاع عن التدخين</h1>
+  <p class="sub">خطة تدريجية مدروسة • من 17 سيجارة إلى الصفر 💪</p>
+
+  <div class="hdr-desc">
+    <strong>ما هذه الخطة؟</strong><br>
+    ملهم يدخن <strong>17 سيجارة يومياً</strong>، وهذه الخطة مصممة خصيصاً له لتقليل العدد بشكل تدريجي ومريح على مدى <strong>8 أسابيع</strong>، حتى يصل للإقلاع الكامل. كل أسبوع له هدف واضح، وكل يوم يسجّل فيه تقدمه بنفسه. المهم الاستمرار لا الكمال.
+  </div>
+  <div class="sig">تكفى اقطعه عشان علي 🥺</div>
+</div>
+
+<!-- ═══ TABS ═══ -->
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="go('home',this)">🏠 الرئيسية</button>
+    <button class="tab" onclick="go('daily',this)">📊 التتبع</button>
+    <button class="tab" onclick="go('rewards',this)">🏆 المكافآت</button>
+    <button class="tab" onclick="go('health',this)">❤️ الصحة</button>
+    <button class="tab" onclick="go('money',this)">💰 الوفر</button>
+    <button class="tab" onclick="go('tips',this)">💡 نصائح</button>
+  </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+
+<div class="page active" id="home">
+
+  <div class="sg">
+    <div class="sc sc-t"><div class="si">📅</div><div class="sv" id="s-days">0</div><div class="sl">يوم في الرحلة</div></div>
+    <div class="sc sc-a"><div class="si">⭐</div><div class="sv" id="s-pts">0</div><div class="sl">نقطة مكتسبة</div></div>
+    <div class="sc sc-t"><div class="si">✅</div><div class="sv" id="s-succ">0</div><div class="sl">يوم نجاح</div></div>
+    <div class="sc sc-r"><div class="si">🚬</div><div class="sv" id="s-cigs">0</div><div class="sl">إجمالي سجائر</div></div>
+  </div>
+
+  <!-- Progress to goal -->
+
+  <div class="card">
+    <div class="card-title">🎯 مسيرة الإقلاع – من 17 إلى صفر</div>
+    <div class="prog-wrap">
+      <div class="prog-lbl"><span>17 سيجارة (البداية)</span><span>0 سجائر (الهدف) 🎉</span></div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:4px">أدخل بياناتك اليومية لترى التقدم</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗺️ خريطة المراحل الخمس</div>
+
+```
+<div class="ph p1">
+  <div class="ph-num">1</div>
+  <div class="ph-body">
+    <div class="ph-title">مرحلة الوعي</div>
+    <div class="ph-sub">الأسبوع 1-2 • من 17 إلى 12 سيجارة • ابدأ بتسجيل وقت كل سيجارة</div>
+    <span class="ph-tag">🔄 ابدأ هنا</span>
+  </div>
+</div>
+
+<div class="ph p2">
+  <div class="ph-num">2</div>
+  <div class="ph-body">
+    <div class="ph-title">مرحلة التقليص</div>
+    <div class="ph-sub">الأسبوع 3-4 • من 12 إلى 8 سجائر • استبدل بعادات صحية</div>
+    <span class="ph-tag">⏳ قادمة</span>
+  </div>
+</div>
+
+<div class="ph p3">
+  <div class="ph-num">3</div>
+  <div class="ph-body">
+    <div class="ph-title">مرحلة النصف</div>
+    <div class="ph-sub">الأسبوع 5 • من 8 إلى 5 سجائر • الأصعب والأهم</div>
+    <span class="ph-tag">⏳ قادمة</span>
+  </div>
+</div>
+
+<div class="ph p4">
+  <div class="ph-num">4</div>
+  <div class="ph-body">
+    <div class="ph-title">مرحلة شبه الإقلاع</div>
+    <div class="ph-sub">الأسبوع 6-7 • من 5 إلى 1-2 سجارة • قريب جداً</div>
+    <span class="ph-tag">⏳ قادمة</span>
+  </div>
+</div>
+
+<div class="ph p5">
+  <div class="ph-num">5</div>
+  <div class="ph-body">
+    <div class="ph-title">🏆 الإقلاع الكامل</div>
+    <div class="ph-sub">الأسبوع 8+ • صفر سجائر • الانتصار النهائي!</div>
+    <span class="ph-tag">🎉 الهدف</span>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="sig-bottom"><p>تكفى اقطعه عشان علي 🥺</p></div>
+</div>
+
+<!-- ═══ DAILY ═══ -->
+
+<div class="page" id="daily">
+  <div class="card" style="padding:12px 14px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:var(--muted)">
+      <span>اليوم</span><span>عدد↓ / هدف🎯 / حالة / نقاط⭐</span>
+    </div>
+  </div>
+  <div id="days-list"></div>
+  <div class="total-strip">
+    <span>⭐ مجموع نقاطك</span>
+    <strong id="total-pts-d">0</strong>
+  </div>
+  <div class="sig-bottom"><p>تكفى اقطعه عشان علي 🥺</p></div>
+</div>
+
+<!-- ═══ REWARDS ═══ -->
+
+<div class="page" id="rewards">
+  <div class="card">
+    <div class="card-title">🏆 نظام المكافآت والإنجازات</div>
+    <div id="rewards-list"></div>
+  </div>
+  <div class="sig-bottom"><p>تكفى اقطعه عشان علي 🥺</p></div>
+</div>
+
+<!-- ═══ HEALTH ═══ -->
+
+<div class="page" id="health">
+  <div class="card">
+    <div class="card-title">❤️ ما يحدث في جسمك لحظة بلحظة</div>
+    <div class="tl" id="health-tl"></div>
+  </div>
+  <div class="sig-bottom"><p>تكفى اقطعه عشان علي 🥺</p></div>
+</div>
+
+<!-- ═══ MONEY ═══ -->
+
+<div class="page" id="money">
+  <div class="card">
+    <div class="card-title">💰 حاسبة الأموال الموفرة</div>
+    <div class="calc-row"><span class="calc-lbl">سعر العلبة (ريال)</span><input class="calc-in" id="c-price" type="number" value="20" oninput="calc()"></div>
+    <div class="calc-row"><span class="calc-lbl">سجائر في العلبة</span><input class="calc-in" id="c-box" type="number" value="20" oninput="calc()"></div>
+    <div class="calc-row"><span class="calc-lbl">سجائر يومياً قبل</span><input class="calc-in" id="c-before" type="number" value="17" oninput="calc()"></div>
+    <div class="calc-row"><span class="calc-lbl">سجائر يومياً الآن</span><input class="calc-in" id="c-after" type="number" value="8" oninput="calc()"></div>
+    <div class="calc-row"><span class="calc-lbl">عدد الأيام</span><input class="calc-in" id="c-days" type="number" value="30" oninput="calc()"></div>
+    <div class="calc-result">
+      <div class="amt" id="c-res">0 ريال</div>
+      <div class="lbl">وفّرتها حتى الآن 💚</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 تكلفة التدخين السنوية</div>
+    <div style="text-align:center;padding:10px 0">
+      <div style="font-size:2rem;font-weight:900;color:var(--rose)" id="yearly-cost">0</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:4px">ريال في السنة تذهب للدخان بدل ما تعطيها لندى 😅</div>
+    </div>
+  </div>
+
+  <div class="sig-bottom"><p>تكفى اقطعه عشان علي 🥺</p></div>
+</div>
+
+<!-- ═══ TIPS ═══ -->
+
+<div class="page" id="tips">
+
+  <div class="sec-hdr sec-t">💡 نصائح عامة للإقلاع</div>
+  <div class="tip tip-t"><span class="tip-icon">🥤</span><span class="tip-text">عند الرغبة الشديدة اشرب كوب ماء بارد فوراً – الرغبة تمر خلال 3-5 دقائق</span></div>
+  <div class="tip tip-t"><span class="tip-icon">🚶</span><span class="tip-text">اخرج للمشي قليلاً – الحركة تقطع دائرة الرغبة في التدخين بشكل فعال</span></div>
+  <div class="tip tip-t"><span class="tip-icon">🍬</span><span class="tip-text">احمل علكة أو حلوى في جيبك دائماً كبديل فوري عند الإغراء</span></div>
+  <div class="tip tip-t"><span class="tip-icon">📱</span><span class="tip-text">سجّل كل سيجارة في التطبيق – الوعي وحده يقلل الاستهلاك تلقائياً</span></div>
+
+  <div class="sec-hdr sec-a">⚡ نصائح للأوقات الصعبة</div>
+  <div class="tip tip-a"><span class="tip-icon">😤</span><span class="tip-text">لما تغضب أو تتوتر – خذ 10 أنفاس عميقة بدل السيجارة</span></div>
+  <div class="tip tip-a"><span class="tip-icon">☕</span><span class="tip-text">إذا ربطت التدخين بالقهوة – جرب تشرب القهوة في مكان مختلف أو مع شخص ثاني</span></div>
+  <div class="tip tip-a"><span class="tip-icon">🌙</span><span class="tip-text">وقت السهر هو الأصعب – احتفظ بشيء مشغّل ليدك كالطين أو المكسرات</span></div>
+
+  <div class="sec-hdr sec-b">🧠 نصائح نفسية</div>
+  <div class="tip tip-b"><span class="tip-icon">🏆</span><span class="tip-text">فكر في نفسك بعد 3 أشهر – صحة أفضل، مال أكثر، وفخر حقيقي بنفسك</span></div>
+  <div class="tip tip-b"><span class="tip-icon">❤️</span><span class="tip-text">فكر في أهلك وناس يحبونك – صحتك تهمهم أكثر مما تتخيل</span></div>
+  <div class="tip tip-b"><span class="tip-icon">📅</span><span class="tip-text">اليوم السابع والرابع عشر هما الأصعب – خطط لمكافأة نفسك فيهما مسبقاً</span></div>
+
+  <div class="sec-hdr sec-r">⚠️ لا تفعل هذا!</div>
+  <div class="tip tip-r"><span class="tip-icon">🚫</span><span class="tip-text">لا تقول "آخر سيجارة" ثم تعيد – قلّل تدريجياً أفضل من الوقف المفاجئ ثم الانتكاسة</span></div>
+  <div class="tip tip-r"><span class="tip-icon">🚫</span><span class="tip-text">لا تحتفظ بعلبة سجائر في متناول يدك – احتفظ بها في مكان صعب الوصول</span></div>
+  <div class="tip tip-r"><span class="tip-icon">🚫</span><span class="tip-text">لا تدخن وأنت تشرب – هذا الترابط من أصعب العادات للكسر، تجنبه من البداية</span></div>
+
+  <div class="sig-bottom"><p>تكفى اقطعه عشان علي 🥺</p></div>
+</div>
+
+<script>
+// ─── DATA ───
+// 17 cigs → 0 over 8 weeks (56 days)
+// Week1-2: 12, Week3-4: 8, Week5: 5, Week6-7: 2, Week8: 0
+const T = [
+  ...Array(7).fill(12),...Array(7).fill(12),
+  ...Array(7).fill(8), ...Array(7).fill(8),
+  ...Array(7).fill(5),
+  ...Array(7).fill(2), ...Array(7).fill(2),
+  ...Array(7).fill(0),
+];
+const WEEK_NAMES = [
+  'الأسبوع 1 – مرحلة الوعي (هدف: 12)',
+  'الأسبوع 2 – مرحلة الوعي (هدف: 12)',
+  'الأسبوع 3 – مرحلة التقليص (هدف: 8)',
+  'الأسبوع 4 – مرحلة التقليص (هدف: 8)',
+  'الأسبوع 5 – مرحلة النصف (هدف: 5)',
+  'الأسبوع 6 – شبه الإقلاع (هدف: 2)',
+  'الأسبوع 7 – شبه الإقلاع (هدف: 2)',
+  'الأسبوع 8 – الإقلاع الكامل 🎉 (هدف: 0)',
+];
+
+const REWARDS = [
+  { icon:'🌅', title:'أول خطوة',        cond:'أول يوم تحقق فيه الهدف',        prize:'استمتع بشيء بسيط تحبه ☕', special:false },
+  { icon:'💪', title:'أسبوع ثبات',       cond:'7 أيام متتالية تحقق الهدف',      prize:'خروجة مع الأصدقاء 🎮', special:false },
+  { icon:'⚡', title:'أول يوم نظيف',     cond:'يوم كامل بدون أي سيجارة',        prize:'مكافأة صغيرة تختارها أنت 🎁', special:false },
+  { icon:'🌟', title:'نصف الطريق',       cond:'4 أسابيع في البرنامج',            prize:'شراء شيء تحبه 🛍️', special:false },
+  { icon:'💝', title:'هدية لندى 🌹',     cond:'تقليص لـ 5 سجائر أو أقل يومياً', prize:'اشتري هدية حلوة لندى 🎀', special:true },
+  { icon:'🏅', title:'3 أسابيع نجاح',    cond:'21 يوم تحقق الهدف',              prize:'تجربة جديدة تحلم فيها 🌍', special:false },
+  { icon:'💍', title:'هدية مميزة لندى ✨', cond:'أسبوع كامل صفر سجائر',          prize:'مفاجأة خاصة جداً لندى 💝', special:true },
+  { icon:'👑', title:'الملك',            cond:'شهر كامل صفر سجائر',             prize:'أفضل مكافأة في حياتك 🥇', special:false },
+];
+
+const HEALTH_TL = [
+  { time:'بعد 20 دقيقة ⏱️',  desc:'ضغط الدم وسرعة النبض يعودان للطبيعي تلقائياً' },
+  { time:'بعد 8 ساعات 🌙',   desc:'مستوى أول أكسيد الكربون في الدم ينخفض بشكل ملحوظ' },
+  { time:'بعد 24 ساعة 🌅',   desc:'خطر الإصابة بالنوبة القلبية يبدأ بالتراجع' },
+  { time:'بعد 48 ساعة 👃',   desc:'حاسة الشم والتذوق تبدآن بالتحسن – ستلاحظ نكهات جديدة!' },
+  { time:'بعد 72 ساعة 💨',   desc:'التنفس يصبح أسهل، الشعبات الهوائية تسترخي' },
+  { time:'بعد أسبوع 💪',     desc:'الطاقة ترتفع والسعال يبدأ بالتراجع' },
+  { time:'بعد شهر 🫁',       desc:'الرئتان تبدآن بالتنظيف الذاتي الطبيعي' },
+  { time:'بعد 3 أشهر 🏃',    desc:'الدورة الدموية تتحسن، الرياضة تصبح أسهل بكثير' },
+  { time:'بعد سنة 🎉',       desc:'خطر أمراض القلب ينخفض للنصف تقريباً' },
+  { time:'بعد 5 سنوات 👑',   desc:'خطر الإصابة بسرطان الرئة ينخفض بشكل كبير جداً' },
+];
+
+// ─── STORAGE ───
+function ld(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+let cigs=ld('m_cigs'), rwDone=ld('m_rw');
+
+// ─── BUILD DAILY ───
+function buildDaily(){
+  const el=document.getElementById('days-list'); el.innerHTML='';
+  for(let w=0;w<8;w++){
+    const wh=document.createElement('div'); wh.className='week-hdr';
+    const done=Array.from({length:7},(_,d)=>cigs[w*7+d]).filter(v=>v!==undefined&&v<=T[w*7]).length;
+    wh.innerHTML=`<span>📅 ${WEEK_NAMES[w]}</span><small>${done}/7 ✅</small>`;
+    el.appendChild(wh);
+    for(let d=0;d<7;d++){
+      const i=w*7+d, v=cigs[i], tgt=T[i];
+      const row=document.createElement('div');
+      row.className=`day-row${v!==undefined?(v<=tgt?' success':' fail'):''}`;
+      row.id=`r-${i}`;
+      row.innerHTML=`
+        <div class="day-num">يوم ${i+1}</div>
+        <input class="day-in" type="number" min="0" max="30" placeholder="؟"
+          value="${v!==undefined?v:''}"
+          oninput="upd(${i},this.value)">
+        <div class="day-tgt">🎯${tgt}</div>
+        <div class="day-st" id="st-${i}">${v!==undefined?(v<=tgt?'✅':'❌'):'⏳'}</div>
+        <div class="day-pts" id="pt-${i}">${v!==undefined?(v===0?'10⭐':v<=tgt?'5⭐':'0'):'–'}</div>`;
+      el.appendChild(row);
+    }
+  }
+  updateStats();
+}
+
+function upd(i,val){
+  if(val===''||val===null){delete cigs[i];}else{cigs[i]=parseInt(val);}
+  sv('m_cigs',cigs);
+  const v=cigs[i], tgt=T[i], row=document.getElementById(`r-${i}`);
+  if(v!==undefined){
+    row.className=`day-row${v<=tgt?' success':' fail'}`;
+    document.getElementById(`st-${i}`).textContent=v<=tgt?'✅':'❌';
+    document.getElementById(`pt-${i}`).textContent=(v===0?'10':v<=tgt?'5':'0')+'⭐';
+  }else{
+    row.className='day-row';
+    document.getElementById(`st-${i}`).textContent='⏳';
+    document.getElementById(`pt-${i}`).textContent='–';
+  }
+  updateStats();
+}
+
+function updateStats(){
+  let pts=0,succ=0,total=0,days=0;
+  for(let i=0;i<56;i++){
+    if(cigs[i]!==undefined){
+      days++; total+=cigs[i];
+      const p=cigs[i]===0?10:cigs[i]<=T[i]?5:0; pts+=p;
+      if(cigs[i]<=T[i]) succ++;
+    }
+  }
+  document.getElementById('s-days').textContent=days;
+  document.getElementById('s-pts').textContent=pts;
+  document.getElementById('s-succ').textContent=succ;
+  document.getElementById('s-cigs').textContent=total;
+  document.getElementById('total-pts-d').textContent=pts;
+  // progress bar: avg reduction
+  const pct = days>0 ? Math.max(0,Math.min(100, (1-(total/days)/17)*100)) : 0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+
+// ─── BUILD REWARDS ───
+function buildRewards(){
+  const el=document.getElementById('rewards-list'); el.innerHTML='';
+  REWARDS.forEach((r,i)=>{
+    const done=!!rwDone[i];
+    const div=document.createElement('div');
+    div.className=`rw${done?' done-rw':''}${r.special?' rw-special':''}`;
+    div.innerHTML=`
+      <div class="rw-icon">${r.icon}</div>
+      <div class="rw-body">
+        <div class="rw-title">${r.title}</div>
+        <div class="rw-cond">${r.cond}</div>
+        <div class="rw-prize">🎁 ${r.prize}</div>
+      </div>
+      <div class="rw-chk${done?' done':''}" onclick="togRw(${i},this)">${done?'✓':''}</div>`;
+    el.appendChild(div);
+  });
+}
+function togRw(i,el){
+  rwDone[i]=!rwDone[i]; if(!rwDone[i])delete rwDone[i]; sv('m_rw',rwDone);
+  el.className=`rw-chk${rwDone[i]?' done':''}`;
+  el.textContent=rwDone[i]?'✓':'';
+  el.closest('.rw').className=`rw${rwDone[i]?' done-rw':''}${REWARDS[i].special?' rw-special':''}`;
+}
+
+// ─── BUILD HEALTH ───
+function buildHealth(){
+  const el=document.getElementById('health-tl');
+  HEALTH_TL.forEach(h=>{
+    el.innerHTML+=`<div class="tl-item"><div class="tl-time">${h.time}</div><div class="tl-desc">${h.desc}</div></div>`;
+  });
+}
+
+// ─── MONEY CALC ───
+function calc(){
+  const price=+document.getElementById('c-price').value||0;
+  const box=+document.getElementById('c-box').value||1;
+  const before=+document.getElementById('c-before').value||0;
+  const after=+document.getElementById('c-after').value||0;
+  const days=+document.getElementById('c-days').value||0;
+  const saved=Math.max(0,(before-after)*(price/box)*days);
+  document.getElementById('c-res').textContent=saved.toFixed(1)+' ريال';
+  const yearly=(before*(price/box)*365).toFixed(0);
+  document.getElementById('yearly-cost').textContent=yearly+' ريال';
+}
+
+// ─── TABS ───
+function go(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── INIT ───
+buildDaily(); buildRewards(); buildHealth(); calc();
+</script>
+
+</body>
+</html>
